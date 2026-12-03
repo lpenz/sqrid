@@ -1,14 +1,11 @@
 ---
 name: CI
-on: [ workflow_dispatch, push, pull_request ]
+on: [workflow_dispatch, push, pull_request]  # yamllint disable-line rule:truthy
 jobs:
   omnilint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6.0.1
-      - uses: docker://lpenz/omnilint:0.5.2
+    uses: lpenz/omnilint/.github/workflows/omnilint.yml@v0.12.0
   rust:
-    uses: lpenz/ghworkflow-rust/.github/workflows/rust.yml@v0.26.4
+    uses: lpenz/ghworkflow-rust/.github/workflows/rust.yml@v0.33.0
     with:
       coveralls: true
       publish_cratesio: true
