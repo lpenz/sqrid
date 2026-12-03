@@ -1,15 +1,16 @@
+# sqrid
+
 [![CI](https://github.com/lpenz/sqrid/actions/workflows/ci.yml/badge.svg)](https://github.com/lpenz/sqrid/actions/workflows/ci.yml)
 [![coveralls](https://coveralls.io/repos/github/lpenz/sqrid/badge.svg?branch=main)](https://coveralls.io/github/lpenz/sqrid?branch=main)
 [![crates.io](https://img.shields.io/crates/v/sqrid)](https://crates.io/crates/sqrid)
 [![doc.rs](https://docs.rs/sqrid/badge.svg)](https://docs.rs/sqrid)
-
-# sqrid
 
 *sqrid* provides square grid coordinates and related operations,
 in a crate with zero dependencies.
 
 It's easier to explain the features of this crate in terms of the
 types it provides:
+
 - [`Pos`]: position, as absolute coordinates in a grid of fixed
   size. The dimensions of the grid are const generics type
   parameters; invalid coordinates can't be created.
@@ -23,12 +24,14 @@ types it provides:
   fundamental types below and to algorithms.
 
 We also have traits that generalize `Grid` and `Gridbool`:
+
 - [`MapPos`]: trait that maps `Pos` to parameterized items;
   it's implemented by `Grid`, and some `HashMap`/`BTreeMap` based types.
 - [`SetPos`]: trait that maps each `Pos` to a bool; it's implemented
   by `Gridbool`, `HashSet<Pos>` and `BTreeSet<Pos>`.
 
 We then use these generalization to implement some grid algorithms:
+
 - [`bf`]: breadth-first iteration and search.
 - [`astar`]: A* search that takes a destination `Pos`.
 - [`ucs`]: uniform-cost search.
@@ -277,14 +280,7 @@ if let Ok(path) = Sqrid::ucs_path(traverse, &Pos::TOP_LEFT,
 [`std::convert::AsRef`]: https://doc.rust-lang.org/std/convert/trait.AsRef.html
 [`std::convert::AsMut`]: https://doc.rust-lang.org/std/convert/trait.AsMut.html
 [`Pos`]: https://docs.rs/sqrid/latest/sqrid/Pos/struct.Pos.html
-[`Pos::FIRST`]: https://docs.rs/sqrid/latest/sqrid/Pos/struct.Pos.html#associatedconstant.FIRST
-[`Pos::LAST`]: https://docs.rs/sqrid/latest/sqrid/Pos/struct.Pos.html#associatedconstant.LAST
-[`Pos::TOP_LEFT`]: https://docs.rs/sqrid/latest/sqrid/Pos/struct.Pos.html#associatedconstant.TOP_LEFT
-[`Pos::CENTER`]: https://docs.rs/sqrid/latest/sqrid/Pos/struct.Pos.html#associatedconstant.CENTER
-[`Pos::new`]: https://docs.rs/sqrid/latest/sqrid/Pos/struct.Pos.html#method.new
-[`Pos::iter`]: https://docs.rs/sqrid/latest/sqrid/Pos/struct.Pos.html#method.iter
 [`Dir`]: https://docs.rs/sqrid/latest/sqrid/Dir/enum.Dir.html
-[`Dir::iter`]: https://docs.rs/sqrid/latest/sqrid/Dir/enum.Dir.html#method.iter
 [`Dir::N`]: https://docs.rs/sqrid/latest/sqrid/Dir/enum.Dir.html#variant.N
 [`Dir::NE`]: https://docs.rs/sqrid/latest/sqrid/Dir/enum.Dir.html#variant.NE
 [`Dir::E`]: https://docs.rs/sqrid/latest/sqrid/Dir/enum.Dir.html#variant.E

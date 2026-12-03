@@ -20,13 +20,10 @@ where
     usize: TryFrom<T>,
 {
     let i5 = or_panic!(T::try_from(5));
-    assert!(i5 == i5);
-    assert!(i5 >= i5);
-    assert!(i5 <= i5);
-    assert_eq!(i5, i5);
+    assert_eq!(i5.cmp(&i5), std::cmp::Ordering::Equal);
     assert_eq!(or_panic!(usize::try_from(i5)), 5);
-    assert_ne!(i5 < i5, true);
-    assert_ne!(i5 > i5, true);
+    assert!(i5 < or_panic!(T::try_from(6)));
+    assert!(i5 > or_panic!(T::try_from(4)));
     assert_eq!(i5.checked_add(i5), Some(or_panic!(T::try_from(10))));
     assert_eq!(i5.checked_sub(i5), Some(or_panic!(T::try_from(0))));
     assert_eq!(i5.inc(), Some(or_panic!(T::try_from(6))));

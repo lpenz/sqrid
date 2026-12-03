@@ -5,7 +5,6 @@
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
-use sqrid;
 use sqrid::error::Error;
 use sqrid::postrait::PosT;
 
@@ -29,15 +28,15 @@ type _GridboolMax = sqrid::gridbool_create!(_PosMax);
 #[test]
 fn test_getset() -> Result<()> {
     let mut gb1 = Gbool1::default();
-    assert_eq!(gb1.get(&Pos1::TOP_LEFT), false);
+    assert!(!gb1.get(&Pos1::TOP_LEFT));
     gb1.set(&Pos1::TOP_LEFT, true);
-    assert_eq!(gb1.get(&Pos1::TOP_LEFT), true);
+    assert!(gb1.get(&Pos1::TOP_LEFT));
     assert_eq!(gb1.as_inner()[0], 0x80000000);
-    assert_eq!(gb1.get(&Pos1::BOTTOM_RIGHT), false);
+    assert!(!gb1.get(&Pos1::BOTTOM_RIGHT));
     gb1.set(&Pos1::BOTTOM_RIGHT, true);
     gb1.set(&Pos1::TOP_LEFT, false);
-    assert_eq!(gb1.get(&Pos1::TOP_LEFT), false);
-    assert_eq!(gb1.get(&Pos1::BOTTOM_RIGHT), true);
+    assert!(!gb1.get(&Pos1::TOP_LEFT));
+    assert!(gb1.get(&Pos1::BOTTOM_RIGHT));
     assert_eq!(gb1.as_inner()[0], 0x00000001);
     let mut gb2 = Gbool2::default();
     gb2.set(&Pos2::BOTTOM_RIGHT, true);
@@ -101,7 +100,7 @@ fn test_flip_h() -> Result<()> {
         let t = pos.tuple();
         gb.set(&pos, t.0 < 2 && t.1 > 2);
     }
-    let mut gb2 = *&gb;
+    let mut gb2 = gb;
     // Flip horizontally, check that the third quadrant is set:
     gb2.flip_h();
     for pos in Pos5::iter() {
@@ -122,7 +121,7 @@ fn test_flip_v() -> Result<()> {
         let t = pos.tuple();
         gb.set(&pos, t.0 < 2 && t.1 < 2);
     }
-    let mut gb2 = *&gb;
+    let mut gb2 = gb;
     // Flip vertically, check that the fourth quadrant is set:
     gb2.flip_v();
     for pos in Pos5::iter() {
@@ -143,7 +142,7 @@ fn test_rotate() -> Result<()> {
         let t = pos.tuple();
         gb.set(&pos, t.0 < 2 && t.1 < 2);
     }
-    let mut gb2 = *&gb;
+    let mut gb2 = gb;
     // Rotate, check second quadrant is set:
     gb2.rotate_cw();
     for pos in Pos5::iter() {

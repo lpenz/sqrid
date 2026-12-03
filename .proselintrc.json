@@ -1,0 +1,15 @@
+{
+    "checks": {
+        "misc": {
+            "preferred_forms": false
+        },
+        "typography": {
+            "symbols": {
+                "curly_quotes": false
+            },
+            "punctuation": {
+                "exclamation": false
+            }
+        }
+    }
+}

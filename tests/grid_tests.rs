@@ -5,7 +5,6 @@
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
-use sqrid;
 use sqrid::error::Error;
 use sqrid::postrait::PosT;
 
@@ -43,9 +42,7 @@ fn test_basic() -> Result<()> {
 #[test]
 fn test_basic2() -> Result<()> {
     let mut grid = Grid::default();
-    for element in &mut grid {
-        *element = 1;
-    }
+    grid.as_mut().fill(1);
     let mut pos = Pos::try_from((1, 0))?;
     grid[&pos] = 5;
     pos = pos.next().ok_or(anyhow!("next failed"))?;
@@ -62,15 +59,11 @@ fn test_basic2() -> Result<()> {
 fn test_into_iter() -> Result<()> {
     let vec = (0..15).collect::<Vec<_>>();
     let grid = vec.iter().collect::<Grid>();
-    let mut v = 0;
-    for &i in &grid {
-        assert_eq!(i, v);
-        v += 1;
+    for (v, &i) in (&grid).into_iter().enumerate() {
+        assert_eq!(i, v as i32);
     }
-    let mut v = 0;
-    for i in grid {
-        assert_eq!(i, v);
-        v += 1;
+    for (v, i) in grid.into_iter().enumerate() {
+        assert_eq!(i, v as i32);
     }
     Ok(())
 }
@@ -165,9 +158,9 @@ fn test_line_mut() -> Result<()> {
 
 #[test]
 fn test_pos_iter_ref() -> Result<()> {
-    let v = vec![(Pos::try_from((1, 0))?, 5), (Pos::try_from((2, 0))?, 7)];
+    let v = [(Pos::try_from((1, 0))?, 5), (Pos::try_from((2, 0))?, 7)];
     let mut grid = Grid::default();
-    grid.extend((&v).iter());
+    grid.extend(v.iter());
     assert_eq!(
         grid.into_inner(),
         [0, 5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
@@ -178,7 +171,7 @@ fn test_pos_iter_ref() -> Result<()> {
 #[test]
 fn test_traits() -> Result<()> {
     let g0 = (1..10).collect::<Grid3>();
-    let mut g1 = g0.clone();
+    let mut g1 = g0;
     g1.flip_h();
     assert!(g0 < g1);
     assert!(g1 > g0);

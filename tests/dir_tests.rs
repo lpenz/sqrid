@@ -2,7 +2,6 @@
 // This file is subject to the terms and conditions defined in
 // file 'LICENSE', which is part of this source code package.
 
-use sqrid;
 use sqrid::BoundedInt;
 use sqrid::Dir;
 
@@ -74,7 +73,6 @@ fn do_test_iter<const D: bool>() -> Result<()> {
             dir.name_ascii_char(),
         );
         assert_eq!(dir as usize / div, i);
-        assert_eq!(dir, Dir::from(dir));
         println!("{}", dir);
     }
     let arr = iter.collect::<Vec<_>>();
@@ -215,7 +213,8 @@ where
     for dir in Dir::iter::<true>() {
         let pos: (T, T) = (origin + dir)?;
         assert_eq!(pos, dir.into());
-        let pos: (T, T) = (&origin + dir)?;
+        let originref = &origin;
+        let pos: (T, T) = (originref + dir)?;
         assert_eq!(pos, dir.into());
     }
     Ok(())

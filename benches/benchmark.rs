@@ -5,6 +5,7 @@
 #![warn(rust_2018_idioms)]
 
 use criterion::{Criterion, criterion_group, criterion_main};
+use sqrid::postrait::PosT;
 
 fn mov_mutual() {
     type Pos = sqrid::Pos<256, 257>;
@@ -12,8 +13,7 @@ fn mov_mutual() {
         for dir in sqrid::Dir::iter::<true>() {
             if let Ok(pos2) = pos + dir {
                 let found = sqrid::Dir::iter::<true>()
-                    .filter(|dir| pos2 + *dir == Ok(pos))
-                    .next()
+                    .find(|dir| pos2 + *dir == Ok(pos))
                     .is_some();
                 assert!(found);
             }
@@ -21,8 +21,7 @@ fn mov_mutual() {
         for dir in sqrid::Dir::iter::<false>() {
             if let Ok(pos2) = pos + dir {
                 let found = sqrid::Dir::iter::<false>()
-                    .filter(|dir| pos2 + *dir == Ok(pos))
-                    .next()
+                    .find(|dir| pos2 + *dir == Ok(pos))
                     .is_some();
                 assert!(found);
             }
@@ -32,7 +31,7 @@ fn mov_mutual() {
 
 fn grid_index() {
     type Pos = sqrid::Pos<256, 257>;
-    type Grid = sqrid::Grid<usize, 256, 257, { 256 * 257 }>;
+    type Grid = sqrid::Grid<usize, Pos, { 256 * 257 }>;
     let mut g = Grid::default();
     for pos in Pos::iter() {
         g[pos] = pos.to_usize();
@@ -100,7 +99,7 @@ fn astar_data() -> Vec<(Pos, Pos, Gridbool)> {
 fn astar_search(pars: &[(Pos, Pos, Gridbool)]) {
     for par in pars {
         let _ = Astar::astar_path(
-            |pos, dir| sqrid::mov_eval(pos, dir).filter(|pos| !par.2.get(pos)),
+            |pos, dir| sqrid::pos_dir_add_ok(pos, dir).filter(|pos| !par.2.get(pos)),
             &par.0,
             &par.1,
         );
@@ -108,8 +107,8 @@ fn astar_search(pars: &[(Pos, Pos, Gridbool)]) {
 }
 
 fn criterion_benchmark(c: &mut Criterion) {
-    c.bench_function("mov_mutual", |b| b.iter(|| mov_mutual()));
-    c.bench_function("grid_index", |b| b.iter(|| grid_index()));
+    c.bench_function("mov_mutual", |b| b.iter(mov_mutual));
+    c.bench_function("grid_index", |b| b.iter(grid_index));
     let data = astar_data();
     c.bench_function("astar_search", |b| b.iter(|| astar_search(&data)));
 }

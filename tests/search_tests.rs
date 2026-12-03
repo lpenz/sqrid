@@ -2,7 +2,6 @@
 // This file is subject to the terms and conditions defined in
 // file 'LICENSE', which is part of this source code package.
 
-use sqrid;
 use sqrid::Dir;
 use sqrid::postrait::PosT;
 use sqrid::ucs::Cost;
@@ -15,7 +14,7 @@ type Pos = sqrid::pos_create!(Sqrid);
 type GridDir = sqrid::grid_create!(Sqrid, Option<Dir>);
 type Gridbool = sqrid::gridbool_create!(Sqrid);
 
-fn walls_from_str(wallstr: &Vec<&str>) -> (Gridbool, Pos, Pos) {
+fn walls_from_str(wallstr: &[&str]) -> (Gridbool, Pos, Pos) {
     let mut walls = Gridbool::default();
     let mut start = Pos::FIRST;
     let mut end = Pos::LAST;
@@ -77,15 +76,15 @@ fn test_variant(distance: usize, wall: Gridbool, start: &Pos, end: &Pos) -> Resu
         eprintln!("{}", wall);
         // BFS:
         //   with Grid:
-        let (_, path) = Sqrid::bfs_path(calc_path(&wall), &pos, goal(&end))?;
+        let (_, path) = Sqrid::bfs_path(calc_path(&wall), &pos, goal(end))?;
         test_path(&wall, &pos, end, &path)?;
         assert_eq!(path.len(), i);
         //   with HashMap:
-        let (_, path) = Sqrid::bfs_path_hash(calc_path(&wall), &pos, goal(&end))?;
+        let (_, path) = Sqrid::bfs_path_hash(calc_path(&wall), &pos, goal(end))?;
         test_path(&wall, &pos, end, &path)?;
         assert_eq!(path.len(), i);
         //   with BTreeMap:
-        let (_, path) = Sqrid::bfs_path_btree(calc_path(&wall), &pos, goal(&end))?;
+        let (_, path) = Sqrid::bfs_path_btree(calc_path(&wall), &pos, goal(end))?;
         test_path(&wall, &pos, end, &path)?;
         assert_eq!(path.len(), i);
         // A*:
@@ -122,7 +121,7 @@ fn test_variant(distance: usize, wall: Gridbool, start: &Pos, end: &Pos) -> Resu
     Ok(())
 }
 
-fn do_test(distance: usize, wallstr: &Vec<&str>) -> Result<()> {
+fn do_test(distance: usize, wallstr: &[&str]) -> Result<()> {
     let (mut wall, mut start, mut end) = walls_from_str(wallstr);
     test_variant(distance, wall, &start, &end)?;
     wall.flip_h();
